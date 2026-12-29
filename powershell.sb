@@ -1,0 +1,12 @@
+(version 1)
+(allow default)
+; Child processes inherit the same deny even when launched by a native program.
+(deny file-write*)
+(allow file-write* (subpath (param "TEMP")) (literal "/dev/null"))
+(deny file-read* (regex #"/\.sbcode-[^/]+/agy(/|$)")
+  (subpath (param "SSH")) (subpath (param "GEMINI")) (subpath (param "KEYCHAINS"))
+  (subpath (param "GH")) (subpath (param "GPG")) (subpath (param "AWS")))
+(deny appleevent-send)
+(deny network-outbound (remote unix-socket))
+(deny mach-lookup (global-name "com.apple.coreservices.launchservicesd")
+  (global-name "com.apple.securityd") (global-name "com.apple.security.agent"))

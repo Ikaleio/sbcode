@@ -1,0 +1,21 @@
+{
+  "name": "sbcode",
+  "bin": {
+    "sbcode": "./tui.ts"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "bun setup.ts",
+    "setup": "bun setup.ts",
+    "bundle": "bun bundle.ts",
+    "start": "bun tui.ts",
+    "check": "bun check --no-script -p tsconfig.json"
+  },
+  "dependencies": {
+    "@oh-my-pi/pi-natives": "19.8.14"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

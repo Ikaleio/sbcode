@@ -1,0 +1,12 @@
+(version 1)
+(allow default)
+(deny file-write*)
+(allow file-write* (subpath (param "DATA")) (literal "/dev/null"))
+(deny file-read* (subpath "/Users") (subpath "/private/tmp") (subpath "/Volumes"))
+(allow file-read* (subpath (param "STATE")) (subpath (param "KEYCHAINS"))
+  (subpath (param "PREFS")) (literal (param "AGY")) (literal (param "BUN")))
+(deny file-read* (subpath (param "PROJECT")))
+; agy authenticates with Keychain and runs the fixed PreToolUse policy via sh.
+(deny process-exec)
+(allow process-exec (literal (param "AGY")) (literal "/usr/bin/security")
+  (literal "/bin/sh") (literal "/bin/bash") (literal (param "BUN")))
