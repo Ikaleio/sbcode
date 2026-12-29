@@ -111,3 +111,7 @@ bun run bundle linux-x64    # 打包指定平台
 新增源文件时，记得同步加进 `bundle.ts` 的文件清单。
 
 hashline 由 [oh-my-pi](https://github.com/can1357/oh-my-pi) 的 `@oh-my-pi/pi-natives` 提供。
+
+## 许可证
+
+[MIT](LICENSE)

@@ -13,6 +13,7 @@ const app = path.join(dir, 'sbcode');
 try {
   fs.mkdirSync(app);
   for (const file of [
+    'LICENSE',
     'package.json',
     'bun.lock',
     'tsconfig.json',

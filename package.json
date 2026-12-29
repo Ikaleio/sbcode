@@ -1,5 +1,6 @@
 {
   "name": "sbcode",
+  "license": "MIT",
   "bin": {
     "sbcode": "./tui.ts"
   },
